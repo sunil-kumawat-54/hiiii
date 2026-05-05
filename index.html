@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIET Bunk Radar</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i data-lucide="radar" class="brand-icon"></i>
+                <h2>Bunk Radar</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="map"></i>
+                    <span>Campus Map</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="bell"></i>
+                    <span>Alerts</span>
+                    <span class="badge" id="alert-badge">0</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Teacher Dashboard</h1>
+                <div class="user-profile">
+                    <div class="avatar">T</div>
+                    <span>Prof. Sharma</span>
+                </div>
+            </header>
+
+            <!-- Stats Row -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Students</h3>
+                        <p id="total-students">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green">
+                        <i data-lucide="book-open"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>In Class</h3>
+                        <p id="in-class-students">0</p>
+                    </div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-icon bg-red">
+                        <i data-lucide="user-x"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Bunking Detected</h3>
+                        <p id="bunking-students">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Layout Grid -->
+            <div class="content-grid">
+                <!-- Campus Map -->
+                <section class="card map-card">
+                    <div class="card-header">
+                        <h2>Campus Map</h2>
+                        <span class="status-indicator live">Live</span>
+                    </div>
+                    <div class="campus-grid" id="campus-map">
+                        <!-- Zones will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Alert Feed -->
+                <section class="card alerts-card">
+                    <div class="card-header">
+                        <h2>Recent Alerts</h2>
+                    </div>
+                    <div class="alert-feed" id="alert-feed">
+                        <!-- Alerts will be injected here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Student Profile Modal -->
+    <div class="modal-overlay" id="student-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-avatar" id="modal-avatar">A</div>
+                <div>
+                    <h2 id="modal-name">Student Name</h2>
+                    <p id="modal-id">JIET/2026/000</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="info-group">
+                    <label>Current Location</label>
+                    <p id="modal-location" class="highlight-location">Canteen</p>
+                </div>
+                <div class="info-group">
+                    <label>Scheduled Class</label>
+                    <p id="modal-class">Mathematics (Room 302)</p>
+                </div>
+                <div class="info-group">
+                    <label>Status</label>
+                    <span id="modal-status" class="status-badge">Bunking</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btn-send-alert">
+                    <i data-lucide="send"></i>
+                    Send Warning Alert
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
